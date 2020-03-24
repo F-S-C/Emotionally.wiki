@@ -1,0 +1,106 @@
+:toc:
+:toc-placement!:
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+Deploying Emotionally to your server (the same applies for local deployment) is simple. You just need to make sure you have the permissions required to install the dependencies of the project.
+
+[NOTE]
+====
+If you want to use the software without special requirements, you don't need to deploy it on your own: the FSC team has hosted a _free-to-use_ version of Emotionally on a public server, available at https://fscgroup.ddns.net/emotionally/public/[fscgroup.ddns.net/emotionally/public/].
+
+Please note that the project has been self-hosted. For this reason, the server may be slow with high demand.
+====
+
+CAUTION: The following guide assumes that you're only deploying our project, without any modification: we'll show commands that improve performances but prevent editing.
+
+toc::[]
+
+== Prerequisites
+
+The project has been developed using https://laravel.com/docs/6.x[Laravel 6.x]. For this reason, you'll need to satisfy the framework dependencies to install the project. Note that for this you'll probably need "```sudo```" privileges.
+
+In order to install the project's dependencies, you'll need to install the following software:
+
+* PHP (>= 7.2, required by https://laravel.com/docs/6.x#server-requirements[Laravel 6.x])
+* composer (the php package manager)
+* Node (>= 12, tested on `12.14.x` and `12.16.x`)
+* npm (the node package manager)
+* Various PHP extensions
+** Required by https://laravel.com/docs/6.x#server-requirements[Laravel 6.x]
+*** BCMath Extension
+*** Ctype Extension
+*** Fileinfo extension
+*** JSON Extension
+*** Mbstring Extension
+*** OpenSSL Extension
+*** PDO Extension
+*** Tokenizer Extension
+*** XML Extension
+** Required by some libraries used in the project
+*** ZIP extension
+
+== Downloading the project
+
+Once installed all the dependencies, you have to download the project source code.
+
+Head to the link:../releases/latest/[latest release] in the link:../releases/[releases] page and download the file `server.zip`. This file contains the necessary source code of the project.
+
+Once downloaded, extract its content in the directory of your server that will contain Emotionally. In thw rest of this page, we will be referring to this folder as `path/to/emotionally/`
+
+== Installing the dependencies
+
+Once extracted, you'll need to install the runtime dependencies of the project. Open a terminal in `path/to/emotionally/` and run the following commands:
+
+[source, shell]
+----
+
+composer install --optimize-autoloader --no-dev # Installs the required PHP libraries and optimizes it
+npm install # Installs the required JavaScript libraries
+----
+
+== Setting the environment
+
+Before using Emotionally, you'll need to set its environment variables.
+
+. Copy the file `path/to/emotionally/.env.example` to `path/to/emotionally/.env`
+. Open `path/to/emotionally/.env` in your favorite text editor, for example `nano`
+.. Set the `APP_URL` value to your server URL (for example, `https://fscgroup.ddns.net/emotionally/public` for our server)
+.. Set the `APP_DIR` value to your subdirectory (for example, `emotionally/public` for our server). Note that you can leave this key empty, but you'll have to configure your server accordingly to use Emotionally without entering the `/public/` directory
+.. Set the `DB_*` keys to match your database
+.. Set the `MAIL_*` keys to match your SMTP provider
+.. Set the `APP_DEBUG` to `false`
+.. Close the editor
+. Execute the command `php artisan key:generate` (this will create the `APP_KEY`)
+. Execute the command `php artisan migrate` (this will create all the tables in the database)
+.. If you get an "`authentication error`", see <<mysql-authentication-error>>
+. Execute the command `npm run prod` (this will generate the JavaScript files)
+.. You can execute `npm run dev` if you don't want to minimize the output JavaScript
+. Execute the following commands, to improve the project's performance (from https://laravel.com/docs/6.x/deployment#optimization[Laravel's documentation]):
++
+[source, shell]
+----
+php artisan config:cache # Combine all the Laravel's configuration files into a single cached file
+php artisan route:cache # Cache the routes
+----
+
+== Troubleshooting
+
+=== MySQL authentication error
+
+If you're using MySQL v8.x, you may have an authentication error that prevents you from creating the required tables or even reading from the database. _This is not a problem with the project nor with Laravel_: to fix this error you'll need to add a new user to the MySQL database.
+
+To fix this error, you'll need to add a new user to the MySQL database that's authenticated with the 'mysql_native_password' method. In other words, to fix this error you can run the following commands in the MySQL shell (please remember to edit the `<variables>`):
+
+[source, sql]
+----
+CREATE USER '<username>'@'localhost' IDENTIFIED WITH mysql_native_password BY '<password>';
+GRANT ALL PRIVILEGES ON <database>.* TO '<username>'@'localhost';
+----
+
+Update the `.env` file accordingly, by updating the `DB_USERNAME`and `DB_PASSWORD` files. Note that the above `<database>` variable has to be equal to the `.env` key `DB_DATABASE`.
