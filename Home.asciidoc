@@ -3,3 +3,5 @@ image::https://raw.githubusercontent.com/F-S-C/Emotionally/master/logo/logo.png[
 Welcome to the Emotionally wiki!
 
 Here you'll find various helpful pages regarding Emotionally.
+
+* link:../Deploying[Deploying]
