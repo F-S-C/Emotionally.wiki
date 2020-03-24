@@ -33,7 +33,7 @@ In order to install the project's dependencies, you'll need to install the follo
 * composer (the php package manager)
 * Node (>= 12, tested on `12.14.x` and `12.16.x`)
 * npm (the node package manager)
-* Various PHP extensions
+* Various PHP extensions (you'll have to edit the `php.ini` file)
 ** Required by https://laravel.com/docs/6.x#server-requirements[Laravel 6.x]
 *** BCMath Extension
 *** Ctype Extension
