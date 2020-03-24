@@ -1,0 +1,1 @@
+Copyright &copy; 2019--2020 FSC. Released under the link:../blob/master/LICENSE[GNU GPL v3 License].
