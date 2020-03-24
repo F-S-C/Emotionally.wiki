@@ -97,7 +97,7 @@ php artisan route:cache # Cache the routes
 
 If you're using MySQL v8.x, you may have an authentication error that prevents you from creating the required tables or even reading from the database. _This is not a problem with the project nor with Laravel_: to fix this error you'll need to add a new user to the MySQL database.
 
-To fix this error, you'll need to add a new user to the MySQL database that's authenticated with the 'mysql_native_password' method. In other words, to fix this error you can run the following commands in the MySQL shell (please remember to edit the `<variables>`):
+To fix this error, you'll need to add a new user to the MySQL database that's authenticated with the '```mysql_native_password```' method. In other words, to fix this error you can run the following commands in the MySQL shell (please remember to edit the `<variables>`):
 
 [source, sql]
 ----
