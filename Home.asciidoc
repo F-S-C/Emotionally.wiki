@@ -1,6 +1,9 @@
-image::https://raw.githubusercontent.com/F-S-C/Emotionally/master/logo/logo.png[Emotionally's Logo, width=128px]
-
-Welcome to the Emotionally wiki!
+++++
+<div align="center">
+    <img src="https://raw.githubusercontent.com/F-S-C/Emotionally/master/logo/logo.png" width="128" alt="Emotionally's logo" />
+    <h2>Welcome to the Emotionally wiki!</h2>
+</div>
+++++
 
 Here you'll find various helpful pages regarding Emotionally.
 
