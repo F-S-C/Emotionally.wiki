@@ -51,9 +51,9 @@ In order to install the project's dependencies, you'll need to install the follo
 
 Once installed all the dependencies, you have to download the project source code.
 
-Head to the link:../releases/latest/[latest release] in the link:../releases/[releases] page and download the file `server.zip`. This file contains the necessary source code of the project.
+Head to the link:../releases/latest/[latest release] in the link:../releases/[releases] page and download the file `server.zip`. This file contains the necessary source code for running the project.
 
-Once downloaded, extract its content in the directory of your server that will contain Emotionally. In thw rest of this page, we will be referring to this folder as `path/to/emotionally/`
+Once downloaded, extract its content in the directory of your server that will contain Emotionally. In the rest of this page, we will be referring to this folder as `path/to/emotionally/`
 
 == Installing the dependencies
 
@@ -71,7 +71,7 @@ npm install # Installs the required JavaScript libraries
 Before using Emotionally, you'll need to set its environment variables.
 
 . Copy the file `path/to/emotionally/.env.example` to `path/to/emotionally/.env`
-. Open `path/to/emotionally/.env` in your favorite text editor, for example `nano`
+. Open `path/to/emotionally/.env` in your favorite text editor (for example, `nano`)
 .. Set the `APP_URL` value to your server URL (for example, `https://fscgroup.ddns.net/emotionally/public` for our server)
 .. Set the `APP_DIR` value to your subdirectory (for example, `emotionally/public` for our server). Note that you can leave this key empty, but you'll have to configure your server accordingly to use Emotionally without entering the `/public/` directory
 .. Set the `DB_*` keys to match your database
