@@ -1,0 +1,5 @@
+image::https://raw.githubusercontent.com/F-S-C/Emotionally/master/logo/logo.png[Emotionally's Logo, width=128px]
+
+Welcome to the Emotionally wiki!
+
+Here you'll find various helpful pages regarding Emotionally.
