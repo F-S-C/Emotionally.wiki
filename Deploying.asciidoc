@@ -8,7 +8,9 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-Deploying Emotionally to your server (the same applies for local deployment) is simple. You just need to make sure you have the permissions required to install the dependencies of the project.
+Deploying Emotionally to your server is simple. You just need to make sure you have the permissions required to install the dependencies of the project.
+
+This guide applies also to local deployment.
 
 [NOTE]
 ====
