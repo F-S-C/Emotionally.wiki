@@ -14,7 +14,7 @@ This guide applies also to local deployment.
 
 [NOTE]
 ====
-If you want to use the software without special requirements, you don't need to deploy it on your own: the FSC team has hosted a _free-to-use_ version of Emotionally on a public server, available at https://fscgroup.ddns.net/emotionally/public/[fscgroup.ddns.net/emotionally/public/].
+If you want to use the software without special requirements, you don't need to deploy it on your own: the FSC team has hosted a _free-to-use_ version of Emotionally on a public server, available at https://fscgroup.ddns.net/emotionally/[fscgroup.ddns.net/emotionally/].
 
 Please note that the project has been self-hosted. For this reason, the server may be slow with high demand.
 ====
@@ -34,7 +34,7 @@ In order to install the project's dependencies, you'll need to install the follo
 * Node (>= 12, tested on `12.14.x` and `12.16.x`)
 * npm (the node package manager)
 * Various PHP extensions (you'll have to edit the `php.ini` file)
-** Required by https://laravel.com/docs/6.x#server-requirements[Laravel 6.x]
+** Required by https://laravel.com/docs/7.x#server-requirements[Laravel 7.x]
 *** BCMath Extension
 *** Ctype Extension
 *** Fileinfo extension
@@ -83,7 +83,7 @@ Before using Emotionally, you'll need to set its environment variables.
 .. If you get an "`authentication error`", see <<mysql-authentication-error>>
 . Execute the command `npm run prod` (this will generate the JavaScript files)
 .. You can execute `npm run dev` if you don't want to minimize the output JavaScript
-. Execute the following commands, to improve the project's performance (from https://laravel.com/docs/6.x/deployment#optimization[Laravel's documentation]):
+. Execute the following commands, to improve the project's performance (from https://laravel.com/docs/7.x/deployment#optimization[Laravel's documentation]):
 +
 [source, shell]
 ----
