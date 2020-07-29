@@ -14,7 +14,7 @@ This guide applies also to local deployment.
 
 [NOTE]
 ====
-If you want to use the software without special requirements, you don't need to deploy it on your own: the FSC team has hosted a _free-to-use_ version of Emotionally on a public server, available at https://fscgroup.ddns.net/emotionally/[fscgroup.ddns.net/emotionally/].
+If you want to use the software without special requirements, you don't need to deploy it on your own: the FSC team has hosted a _free-to-use_ version of Emotionally on a public server, available at http://emotionally.ddns.net/[emotionally.ddns.net].
 
 Please note that the project has been self-hosted. For this reason, the server may be slow with high demand.
 ====
